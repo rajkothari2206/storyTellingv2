@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Sparkles, ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BLOG_POSTS, getBlogPost, getRecentPosts } from "@/lib/blog-data";
+import { blogContentToHtml } from "@/lib/blog-content";
 
 /* ── Static params for build ── */
 export function generateStaticParams() {
@@ -209,7 +210,7 @@ export default async function BlogPostPage({
               {/* Article HTML */}
               <div
                 className="blog-content"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: blogContentToHtml(post.content) }}
               />
 
               {/* Q&A section */}
