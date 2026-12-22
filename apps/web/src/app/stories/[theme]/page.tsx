@@ -21,7 +21,8 @@ export async function generateMetadata({
   const theme = getStoryTheme(slug);
   if (!theme) return { title: "Not found" };
   return {
-    title: theme.metaTitle,
+    // metaTitle already ends in "| Lalli Fafa"; skip the root template so it isn't doubled
+    title: { absolute: theme.metaTitle },
     description: theme.metaDescription,
     alternates: { canonical: `${BASE}/stories/${slug}` },
     openGraph: {
