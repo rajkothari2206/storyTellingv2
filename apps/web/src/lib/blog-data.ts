@@ -294,7 +294,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p><strong>Ages 2–3:</strong> At this age, narrative identity is just beginning to form. The primary confidence benefit isn't self-concept building yet — it's the simpler but equally important experience of being central to a story. Toddlers who hear their name in a story experience a profound sense of mattering. That feeling is the earliest seed of confidence.</p>
 
-<p><strong>Ages 4–6:</strong> This is the richest window for personalised story confidence effects. Children at this age are actively constructing their self-concept and are highly susceptible to narrative evidence about who they are. A 2023 study from the University of Toronto found that 4-year-olds who heard stories featuring a character with their name being generous chose to share significantly more with strangers in the hours following — the identity activation shifted real-world behaviour immediately.</p>
+<p><strong>Ages 4–6:</strong> This is the richest window for personalised story confidence effects. Children at this age are actively constructing their self-concept and are highly susceptible to narrative evidence about who they are.</p>
 
 <p><strong>Ages 7–8:</strong> Confidence effects at this age are more sophisticated. Children are beginning to compare themselves to peers, and the confidence they need is less about basic capability and more about resilience and identity in social contexts. Personalised stories at this age work best when they show the child-character navigating social difficulty — being unpopular for the right reason, being nervous and trying anyway — and coming through with their integrity intact.</p>
 
@@ -327,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: "From what age do personalised stories help build confidence?",
-        a: "The effect is measurable from around age 3, when narrative identity — the story a child constructs about who they are — begins forming. The richest impact tends to be between ages 4 and 6, when children are most deeply engaged in character-identification and when self-concept is most actively being built. A 2023 University of Toronto study found that 4-year-olds who heard a personalised generous story shared significantly more with strangers in the hours immediately following — the identity activation shifted real behaviour.",
+        a: "From around age 3, when narrative identity — the story a child constructs about who they are — begins forming. The richest impact tends to be between ages 4 and 6, when children are most deeply engaged in character-identification and when self-concept is most actively being built.",
       },
       {
         q: "What makes a personalised story genuinely effective for a child?",
@@ -935,8 +935,8 @@ Before you commit to a story app for your child, ask:
     readTime: "5 min read",
     tag: "Parenting",
     faqs: [
-      { q: "What is the best story app for kids in India?", a: "For personalised stories in English and Hindi with Indian characters, Lalli Fafa is the top choice. It creates unique illustrated stories where your child is the hero, starting free with 250 credits." },
-      { q: "Are there free story apps for kids in India?", a: "Yes — Katha Kids offers free Indian folk tales with ads, Storyberries has a free browser-based library, and Lalli Fafa offers 200 free credits (about 4 stories) with no credit card required." },
+      { q: "What is the best story app for kids in India?", a: "For personalised stories in English and Hindi with Indian characters, Lalli Fafa is the top choice. It creates unique illustrated stories where your child is the hero, starting free with 200 credits." },
+      { q: "Are there free story apps for kids in India?", a: "Yes — Katha Kids offers free Indian folk tales with ads, Storyberries has a free browser-based library, and Lalli Fafa offers 200 free credits (enough for 2 short stories) with no credit card required." },
       { q: "Which story apps support Hindi for kids?", a: "Lalli Fafa supports full Hindi narration with native-quality voices. Audible has a growing Hindi audiobook section. Most other apps are English-only or have limited Hindi content." },
       {
         q: "What makes a bedtime story app good for children in India?",
@@ -1048,7 +1048,7 @@ Before you commit to a story app for your child, ask:
 <ul>
   <li><strong>Kiddopia:</strong> ~$9.99/month or ~$59.99/year (USD pricing — around ₹830/month). No meaningful free tier beyond a short trial.</li>
   <li><strong>Kuku FM:</strong> Free tier (with ads, limited content). Premium at ₹99/month or ₹599/year — good value for the breadth of audio content.</li>
-  <li><strong>Lalli Fafa:</strong> Free tier with 250 credits (~4 illustrated stories, no card required). Magic Pass at ₹199/month (1,000 credits, Hindi narration, illustrated scenes, priority generation). Annual plan at ₹1,999/year.</li>
+  <li><strong>Lalli Fafa:</strong> Free tier with 200 credits (2 short illustrated stories, no card required). Magic Pass at ₹199/month (1,000 credits, Hindi narration, illustrated scenes, priority generation). Annual plan at ₹1,999/year.</li>
 </ul>
 
 <h2>The honest verdict</h2>
@@ -1072,7 +1072,7 @@ Before you commit to a story app for your child, ask:
       },
       {
         q: "Is there a free personalised story app for kids in India?",
-        a: "Lalli Fafa offers a free tier with 250 welcome credits — enough for approximately 2 fully illustrated and narrated stories, with no credit card required. No other app in this comparison offers genuinely personalised stories on a free tier. Kuku FM has a free tier but its children's content is not personalised.",
+        a: "Lalli Fafa offers a free tier with 200 welcome credits — enough for 2 short, fully illustrated and narrated stories, with no credit card required. No other app in this comparison offers genuinely personalised stories on a free tier. Kuku FM has a free tier but its children's content is not personalised.",
       },
       {
         q: "Which children's story app has the best Hindi narration?",
@@ -1131,7 +1131,7 @@ Before you commit to a story app for your child, ask:
   <li><strong>Emotional vocabulary</strong> — stories that name emotions precisely give children the words for what they feel in real life</li>
 </ul>
 
-<p>At this stage, <strong>personalisation starts to have a measurable effect</strong>. Research from the University of Toronto found that children aged four were significantly more engaged by stories in which their own name appeared, and were more likely to adopt the moral lesson of a story when the protagonist shared their name. This is why personalised stories — where the child is genuinely the hero — are particularly effective at this age for values-building, not just entertainment.</p>
+<p>At this stage, <strong>personalisation starts to matter more</strong>. Children are building their self-concept and are particularly responsive to seeing themselves reflected in a narrative. This is why personalised stories — where the child is genuinely the hero — can be particularly engaging at this age.</p>
 
 <h2>5 to 8 years: complexity, culture, and independent imagination</h2>
 
@@ -1166,7 +1166,7 @@ Before you commit to a story app for your child, ask:
       },
       {
         q: "Do personalised stories work better for young children?",
-        a: "Research from the University of Toronto found that children aged four showed significantly higher engagement and greater retention of moral lessons in stories where their own name appeared as the protagonist. The effect is strongest between ages three and six, when children are building their self-concept and are particularly responsive to seeing themselves reflected in a narrative.",
+        a: "They can be especially engaging between ages three and six, when children are building their self-concept and are particularly responsive to seeing themselves reflected in a narrative. A name on its own isn't enough, though: a 2020 study found that simply personalising a story about sharing with a child's name did not make preschoolers share more than other stories did.",
       },
     ],
   },

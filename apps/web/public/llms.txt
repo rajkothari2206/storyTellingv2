@@ -20,7 +20,7 @@ Lalli Fafa is a web application that generates personalised storybooks for child
 - Story library where all generated stories are saved
 - Share stories with family via WhatsApp, Facebook, or link
 - Parental controls — safe, ad-free, no third-party data sharing with children
-- Credits-based system: free plan (250 credits ≈ 4 stories), Magic Pass subscription (₹199/month, 1,000 credits/month)
+- Credits-based system: free plan (200 credits ≈ 2 short stories), Magic Pass subscription (₹199/month, 1,000 credits/month)
 
 ## Characters
 
@@ -32,7 +32,7 @@ The child using the platform becomes the "third hero" who joins Lalli and Fafa i
 
 ## Pricing
 
-- Free plan: 250 credits (≈ 4 illustrated stories), no credit card required
+- Free plan: 200 credits (≈ 2 short illustrated stories), no credit card required
 - Magic Pass: ₹199/month — 1,000 credits/month, Hindi narration, priority generation
 - All payments via Razorpay (India's leading payment gateway)
 
