@@ -1,10 +1,33 @@
 import type { NextConfig } from "next";
 
+// Blog posts merged into a stronger page on the same topic (Dec 2026).
+// Keep these permanently: Google and old links still use the old URLs.
+const MERGED_POSTS: [from: string, to: string][] = [
+  ["/blog/best-bedtime-story-apps-for-kids-india", "/blog/best-story-apps-for-kids-india"],
+  ["/blog/screen-time-vs-story-time-research", "/blog/screen-time-attention-span-children-research"],
+  ["/blog/bedtime-routine-for-working-parents", "/blog/bedtime-routine-that-actually-works"],
+  ["/blog/hindi-storytelling-bilingual-families", "/blog/raising-bilingual-kids-in-india-nep-2020"],
+  ["/blog/bilingual-stories-children-language-development-research", "/blog/raising-bilingual-kids-in-india-nep-2020"],
+  ["/blog/why-your-child-being-hero-of-story-matters", "/blog/why-personalised-stories-build-confidence"],
+  ["/blog/bedtime-stories-emotional-intelligence", "/blog/how-to-talk-to-your-child-about-feelings"],
+  ["/blog/science-behind-audio-stories-and-childrens-memory", "/blog/how-storytelling-helps-child-development"],
+  ["/blog/how-to-raise-a-reader-indian-parents", "/blog/how-to-read-aloud-to-your-child-by-age"],
+  ["/blog/teaching-kindness-through-storytelling", "/blog/indian-values-children-stories"],
+  ["/blog/how-we-use-ai-to-create-stories-that-feel-human", "/learn"],
+];
+
 // Auth requests are proxied through src/app/api/auth/[...path]/route.ts
 // so Better Auth's trustedOrigins check receives a known-good Origin header.
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Absolute destinations, listed first, so the non-www host also gets
+      // there in a single hop instead of a redirect chain.
+      ...MERGED_POSTS.map(([source, to]) => ({
+        source,
+        destination: `https://www.lallifafa.com${to}`,
+        permanent: true,
+      })),
       {
         source: "/:path*",
         has: [{ type: "host", value: "lallifafa.com" }],

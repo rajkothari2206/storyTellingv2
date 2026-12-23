@@ -121,6 +121,57 @@ const faqSchema = {
   ),
 };
 
+const aiSections = [
+  {
+    title: "The \"what\" versus the \"how\"",
+    paragraphs: [
+      "The fundamental challenge with AI storytelling for children isn't the \"what\" — AI can generate plot structures, character arcs, and moral resolutions reliably well. The challenge is the \"how\": the specific texture of language that makes a story feel warm, the precise moment a character makes a choice that feels true, the detail that makes a child laugh or lean in.",
+      "Most AI children's stories get the \"what\" right and completely miss the \"how.\" To see the difference concretely:",
+      "Hollow AI version: \"Arjun was scared. He didn't know what to do. But then he remembered he was brave. He did the thing and felt better.\"",
+      "What we aim for: \"Arjun's feet had gone very still, the way feet do when the rest of you isn't sure yet. The cave was dark and smelled like old mud and something interesting. He thought about turning back. Then he thought about Lalli's face if he did. He took one step. Then another. The interesting smell got stronger.\"",
+      "The first version tells you what happened. The second version takes you inside it. That difference is everything for a child at bedtime.",
+    ],
+  },
+  {
+    title: "Specificity over generality",
+    paragraphs: [
+      "\"The forest was beautiful\" is generic. \"The forest smelled like rain and the bark of the old neem tree that Rohan always touched on the way to school\" is specific. Specificity is what makes fiction feel real — it signals to the reader's brain that someone who was actually there is describing it.",
+    ],
+  },
+  {
+    title: "Conflict before comfort",
+    paragraphs: [
+      "A story with no resistance is not a story — it's a sequence of events. Good children's stories, even very short ones, give the child-protagonist a real moment of difficulty before the resolution. Not trauma, but a genuine \"what do I do now?\" moment that the character has to navigate. This is what makes the ending earned rather than given. An ending the character didn't have to work for feels unearned to a child, even if they can't articulate why.",
+    ],
+  },
+  {
+    title: "Show the feeling, name it second",
+    paragraphs: [
+      "The weakest AI stories tell emotions: \"Priya felt scared.\" The best children's authors show them first — \"Priya's stomach felt like it was full of butterflies doing somersaults\" — and only then, if at all, name the emotion. This isn't a stylistic preference; it's how emotional vocabulary is actually built in children. When a feeling is shown in context before it's named, the child encodes both the experience and the word together, which produces real comprehension rather than just word recognition.",
+    ],
+  },
+  {
+    title: "Language calibrated to age, not dumbed down",
+    paragraphs: [
+      "There's a meaningful difference between age-appropriate language and condescending language. Children's books don't need to avoid interesting words — in fact, a single, perfectly-placed unfamiliar word, contextually explained, is one of the most effective vocabulary-building tools that exists. Our stories are calibrated to the child's reading age without being stripped of richness. A four-year-old can handle \"luminous\" if the sentence makes it clear what it means.",
+    ],
+  },
+  {
+    title: "The personalisation layer: where the warmth really comes from",
+    paragraphs: [
+      "Here's where the warmth really comes from: knowing your child. When Lalli Fafa generates a story for a six-year-old named Ishaan who loves dinosaurs and whose favourite colour is green, the story isn't generated with those as surface decorations. They're woven into the story's logic. Ishaan's dinosaur expertise becomes the thing that saves the day. The green detail appears at the moment it matters most — not sprinkled randomly.",
+      "This is the difference between personalisation that feels like mail-merge and personalisation that feels like someone wrote this for your child specifically. The test we use internally: if you removed the child's name and replaced it with \"a child,\" would the story still make sense in exactly the same way? If yes, the personalisation isn't deep enough. The story should depend on the specific details of this specific child to reach its resolution.",
+    ],
+  },
+  {
+    title: "What AI genuinely can't do",
+    paragraphs: [
+      "We are honest with ourselves about this. AI cannot replicate the specific warmth of a parent's voice reading a story. It cannot know that your child is afraid of thunder right now, or that they just had a hard day at school, or that the character named \"Rohan\" should be gentle and funny because that's what your child needs to see in a hero this week.",
+      "These things are yours to provide. What AI can do is give you a beautifully crafted, uniquely personalised story in two minutes — one that you then read to your child in your voice, with your warmth, at your pace. The AI is not the storyteller. You are. The AI is the writer who had a wonderful idea, and handed it to you.",
+    ],
+  },
+];
+
 export default function LearnPage() {
   return (
     <>
@@ -182,6 +233,44 @@ export default function LearnPage() {
                       <FAQItem key={i} q={item.q} a={item.a} />
                     ))}
                   </div>
+                </div>
+              ))}
+            </div>
+
+            {/* How we use AI -- always rendered (not an accordion) so it is in the HTML */}
+            <div id="how-we-use-ai" className="mt-14" style={{ scrollMarginTop: 96 }}>
+              <h2
+                style={{
+                  fontFamily: "'Baloo 2', sans-serif",
+                  fontWeight: 800,
+                  fontSize: "1.6rem",
+                  color: "var(--lf-dark)",
+                  lineHeight: 1.2,
+                }}
+              >
+                How we use AI to create stories that feel human
+              </h2>
+              {aiSections.map((section) => (
+                <div key={section.title} className="mt-7">
+                  <h3
+                    style={{
+                      fontFamily: "'Baloo 2', sans-serif",
+                      fontWeight: 700,
+                      fontSize: "1.15rem",
+                      color: "var(--lf-dark)",
+                    }}
+                  >
+                    {section.title}
+                  </h3>
+                  {section.paragraphs.map((p) => (
+                    <p
+                      key={p}
+                      className="mt-3"
+                      style={{ color: "rgba(14,10,31,0.7)", fontSize: "0.98rem", lineHeight: 1.8 }}
+                    >
+                      {p}
+                    </p>
+                  ))}
                 </div>
               ))}
             </div>

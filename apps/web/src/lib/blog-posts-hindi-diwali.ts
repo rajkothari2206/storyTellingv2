@@ -188,7 +188,7 @@ export const HINDI_DIWALI_POSTS: BlogPost[] = [
 
 <h2>6. Keep screens as a small extra, not the main source</h2>
 
-<p>Toddlers learn language far better from live, responsive conversation than from screens. Hindi songs or audio stories can add to what you do together, but they can't replace you talking and singing. Audio without a screen is a good middle ground: it carries Hindi without the visual pull. Our post on <a href="/blog/screen-time-vs-story-time-research">screen time vs story time</a> goes into the research.</p>
+<p>Toddlers learn language far better from live, responsive conversation than from screens. Hindi songs or audio stories can add to what you do together, but they can't replace you talking and singing. Audio without a screen is a good middle ground: it carries Hindi without the visual pull. Our post on <a href="/blog/screen-time-attention-span-children-research">screen time vs story time</a> goes into the research.</p>
 
 <h2>Common worries</h2>
 
@@ -273,7 +273,7 @@ export const HINDI_DIWALI_POSTS: BlogPost[] = [
   <li>Let them retell the story the next day, in whatever mix of languages comes out</li>
 </ul>
 
-<p>Stories where they are the hero work especially well at this age, as we explain in <a href="/blog/why-your-child-being-hero-of-story-matters">why your child being the hero of a story matters</a>.</p>
+<p>Stories where they are the hero work especially well at this age, as we explain in <a href="/blog/why-personalised-stories-build-confidence">why your child being the hero of a story matters</a>.</p>
 
 <h2>4. Count, sort and colour in Hindi</h2>
 

@@ -65,7 +65,7 @@ export default async function BlogPostPage({
     description: post.excerpt,
     image: `${BASE}${post.image}`,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     author: { "@type": "Person", name: "Raj Kothari", url: `${BASE}/about` },
     publisher: {
       "@type": "Organization",
