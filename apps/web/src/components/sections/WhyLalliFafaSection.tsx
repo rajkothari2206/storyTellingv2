@@ -131,7 +131,7 @@ export function WhyLalliFafaSection() {
               "Stories are available in English and Hindi, making them ideal for bilingual families across India.",
               "Personalised stories, built around a child's own name and interests, are designed to hold attention and support vocabulary building more than generic, one-size-fits-all content.",
               "Stories embed life values — courage, kindness, honesty — naturally; children absorb lessons without feeling taught.",
-              "The platform is completely ad-free and all processing happens on secure, SOC-2-compliant cloud infrastructure.",
+              "The platform is completely ad-free and the site runs on cloud providers (Vercel and Convex) that hold SOC 2 security certification.",
             ].map((point, i) => (
               <li key={i} style={{ color: "rgba(14,10,31,0.75)", fontSize: "0.95rem", lineHeight: 1.65 }}>
                 {point}

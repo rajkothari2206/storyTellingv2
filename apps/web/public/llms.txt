@@ -1,6 +1,6 @@
 # Lalli Fafa
 
-> AI-powered personalised children's stories in English and Hindi, featuring Lalli & Fafa — two best friends who make every child the hero of their own adventure.
+> AI-powered personalised children's stories in English and Hindi, featuring Lalli & Fafa — a big sister (6) and her little brother (3) who make every child the hero of their own adventure.
 
 Lalli Fafa is a web application that generates personalised storybooks for children aged 2–10. Parents enter their child's name and choose a theme (adventure, friendship, kindness, space, Indian mythology, etc.) and the platform creates a unique illustrated story with professional voice narration in English or Hindi. Stories feature two recurring characters — Lalli (age 6, curious and brave) and Fafa (age 3, imaginative and funny) — alongside the child as the third hero.
 

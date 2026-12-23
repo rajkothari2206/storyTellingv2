@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { X, Sparkles, Zap } from "lucide-react";
-import { trackUpgradeClick } from "@/lib/analytics";
+import { trackUpgradeClick, trackPaywallViewed } from "@/lib/analytics";
 
 export type UpgradeTrigger =
   | "locked_length"
@@ -65,6 +65,10 @@ const PERKS = [
 
 export function UpgradeModal({ open, onClose, trigger, childName, lockedLength }: UpgradeModalProps) {
   const copy = COPY[trigger](childName, lockedLength);
+
+  useEffect(() => {
+    if (open) trackPaywallViewed(`upgrade_modal_${trigger}`);
+  }, [open, trigger]);
 
   useEffect(() => {
     if (!open) return;

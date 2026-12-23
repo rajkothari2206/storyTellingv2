@@ -13,9 +13,25 @@ function PageViewTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!GA_ID || typeof window.gtag === "undefined") return;
+    if (!GA_ID) return;
     const url = pathname + (searchParams.toString() ? `?${searchParams.toString()}` : "");
-    window.gtag("config", GA_ID, { page_path: url });
+    // On the first page of a visit this effect usually runs before the
+    // afterInteractive gtag scripts have executed. Previously it returned
+    // early and never retried, so the landing page view was lost (GA showed
+    // page views for ~61 of 227 users). Retry briefly until gtag exists.
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const send = () => {
+      if (typeof window.gtag === "function") {
+        window.gtag("config", GA_ID, { page_path: url });
+        return;
+      }
+      if (attempts++ < 50) timer = setTimeout(send, 200); // up to ~10s
+    };
+    send();
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [pathname, searchParams]);
 
   return null;

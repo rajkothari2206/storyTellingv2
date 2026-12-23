@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { Loader2, Sparkles, Lock, ShieldCheck, RotateCcw } from "lucide-react";
 import { useConvexAuth, useAction, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import { trackCheckoutStarted } from "@/lib/analytics";
 
 export function CheckoutClient() {
   const searchParams = useSearchParams();
@@ -60,7 +61,9 @@ export function CheckoutClient() {
 
     initiateSubscription({ planId: matchedPlan.planId })
       .then(({ checkoutUrl }: { checkoutUrl: string }) => {
-        window.location.href = checkoutUrl;
+        trackCheckoutStarted(plan);
+        // Give the analytics hit a moment to leave before the full-page redirect.
+        setTimeout(() => { window.location.href = checkoutUrl; }, 300);
       })
       .catch((err: any) => {
         // Convex wraps ConvexErrors — extract the user-facing message

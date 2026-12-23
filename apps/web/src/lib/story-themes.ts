@@ -26,7 +26,7 @@ export const STORY_THEMES: StoryTheme[] = [
     tagline: "Brave journeys into unknown lands",
     tags: ["courage", "exploration", "friendship"],
     sample:
-      "Arjun raced through the whispering forest, Lalli by his side. 'The golden key must be here,' Fafa squeaked from Arjun's pocket...",
+      "Arjun raced through the whispering forest, Lalli by his side. 'The golden key must be here!' said Lalli. Fafa hugged his blue bunny and pointed. 'Arjun, look — something shiny!'...",
     color: "var(--lf-sunshine)",
     bg: "rgba(249,199,0,0.1)",
     metaTitle: "Adventure Stories for Children — The Adventure Quest | Lalli Fafa",

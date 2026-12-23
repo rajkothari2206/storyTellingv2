@@ -11,6 +11,7 @@ import { useAction, useMutation, useQuery } from "convex/react";
 import { api } from "../../../../../convex/_generated/api";
 import type { Id } from "../../../../../convex/_generated/dataModel";
 import { Loader2 } from "lucide-react";
+import { trackQuizStarted, trackQuizCompleted } from "@/lib/analytics";
 import {
   FAFA_COLOR,
   LALLI_COLOR,
@@ -506,6 +507,16 @@ export default function StoryChallengeScreen() {
     setOrderedIds([]);
   }, [index]);
 
+  // Funnel analytics — once per page view, when questions are ready to answer.
+  const quizStartSentRef = useRef(false);
+  useEffect(() => {
+    if (quizStartSentRef.current) return;
+    if (challenge && challenge.status !== "completed" && questions && questions.length > 0) {
+      quizStartSentRef.current = true;
+      trackQuizStarted({ story_id: storyId });
+    }
+  }, [challenge, questions, storyId]);
+
   if (!challenge || challenge.status === "completed" || !questions) {
     if (genError) {
       return (
@@ -577,6 +588,7 @@ export default function StoryChallengeScreen() {
       setSubmitting(true);
       try {
         await submitChallenge({ challengeId: challenge._id, answers: next });
+        trackQuizCompleted({ story_id: storyId, total });
         router.push(`/testserver/results/${storyId}`);
       } catch {
         setSubmitting(false);

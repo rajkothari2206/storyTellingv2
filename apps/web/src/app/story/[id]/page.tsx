@@ -43,6 +43,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { UpgradeModal } from "@/components/ui/UpgradeModal";
+import { trackStoryPlayStart, trackStoryPlayHalf, trackStoryCompleted } from "@/lib/analytics";
 
 /* ────────────────────────────────────────────────────────────────
    Helpers
@@ -972,7 +973,21 @@ function StoryViewer({
     const audio = audioRef.current;
     if (!audio) return;
     if (!seeking) setCurrentTime(audio.currentTime);
+    // Funnel analytics — each fires at most once per page view.
+    const sid = story?._id;
+    if (sid && !audio.paused && audio.currentTime > 0.5 && !playStartSentRef.current) {
+      playStartSentRef.current = true;
+      trackStoryPlayStart({ story_id: sid, language: story?.params?.language });
+    }
+    const total = duration > 0 ? duration : audio.duration;
+    if (sid && isFinite(total) && total > 0 && audio.currentTime >= total / 2 && !playHalfSentRef.current) {
+      playHalfSentRef.current = true;
+      trackStoryPlayHalf({ story_id: sid });
+    }
   };
+  const playStartSentRef = useRef(false);
+  const playHalfSentRef = useRef(false);
+  const completedSentRef = useRef(false);
   // Keep playbackRate in sync with the audio element whenever it changes
   useEffect(() => {
     if (audioRef.current) audioRef.current.playbackRate = playbackRate;
@@ -1016,6 +1031,10 @@ function StoryViewer({
     // an untaken Story Challenge was indistinguishable from a story the
     // child never finished watching.
     if (story?._id) markReaderCompleted({ storyId: story._id }).catch(() => {});
+    if (story?._id && !completedSentRef.current) {
+      completedSentRef.current = true;
+      trackStoryCompleted({ story_id: story._id, language: story?.params?.language });
+    }
   };
 
   // Fires when the browser has buffered enough to play from the sought position.

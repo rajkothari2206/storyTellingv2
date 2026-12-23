@@ -6,10 +6,51 @@
 
 type GtagEventParams = Record<string, string | number | boolean | undefined>;
 
-export function trackEvent(eventName: string, params?: GtagEventParams) {
+export function trackEvent(eventName: string, params?: GtagEventParams, attempt = 0) {
   if (typeof window === "undefined") return;
-  if (typeof window.gtag !== "function") return;
+  if (typeof window.gtag !== "function") {
+    // gtag loads afterInteractive — retry briefly instead of dropping the event.
+    if (attempt < 25) setTimeout(() => trackEvent(eventName, params, attempt + 1), 200);
+    return;
+  }
   window.gtag("event", eventName, params);
+}
+
+/* ── Funnel events (story → quiz → paywall → payment) ── */
+
+/** Fired when story narration audio actually starts playing (first time per page) */
+export function trackStoryPlayStart(params: { story_id: string; language?: string }) {
+  trackEvent("story_play_start", params);
+}
+
+/** Fired once when narration passes the halfway point */
+export function trackStoryPlayHalf(params: { story_id: string }) {
+  trackEvent("story_play_50", params);
+}
+
+/** Fired when narration reaches the end */
+export function trackStoryCompleted(params: { story_id: string; language?: string }) {
+  trackEvent("story_completed", params);
+}
+
+/** Fired when the Story Challenge screen opens with questions ready */
+export function trackQuizStarted(params: { story_id: string }) {
+  trackEvent("quiz_started", params);
+}
+
+/** Fired when the Story Challenge is finished */
+export function trackQuizCompleted(params: { story_id: string; correct?: number; total?: number }) {
+  trackEvent("quiz_completed", params);
+}
+
+/** Fired when an upgrade / paywall prompt is shown */
+export function trackPaywallViewed(source: string) {
+  trackEvent("paywall_viewed", { source });
+}
+
+/** Fired when the Razorpay checkout is opened */
+export function trackCheckoutStarted(plan: string) {
+  trackEvent("checkout_started", { plan });
 }
 
 /* ── Typed helpers for key conversion events ── */

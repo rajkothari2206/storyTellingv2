@@ -6,8 +6,7 @@ import { PillarsSection } from "@/components/sections/PillarsSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { CharactersSection } from "@/components/sections/CharactersSection";
 import { PricingSection } from "@/components/sections/PricingSection";
-import { ShopSection } from "@/components/sections/ShopSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { FounderNoteSection } from "@/components/sections/FounderNoteSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { WhyLalliFafaSection } from "@/components/sections/WhyLalliFafaSection";
@@ -103,50 +102,6 @@ const jsonLd = {
           priceCurrency: "INR",
           billingDuration: "P1M",
           description: "1,000 credits per month, Hindi narration, priority generation.",
-        },
-      ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "1200",
-        bestRating: "5",
-      },
-      review: [
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Abhishek S." },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "Bedtime used to be a battle. Now my son asks to go to bed early! Hearing his own name in the stories makes him feel so special. Best ₹199 I've spent this month.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Priya M." },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "My 5-year-old refuses English books, but she listens to Lalli Fafa stories in Hindi every single day. Finally something that teaches values in our own language.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Rekha K." },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "The only app that actually teaches them something while keeping them quiet. The personalisation is genius — they think Lalli and Fafa are their real friends!",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Vikram T." },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "My mother-in-law who speaks only Hindi now listens to stories with the kids. It's become a family ritual every evening. Amazing product.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Ananya R." },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "My 4-year-old now talks about courage and kindness — words he picked up from the stories. The lessons really do stick. Highly recommend.",
-        },
-        {
-          "@type": "Review",
-          author: { "@type": "Person", name: "Rohan & Meena" },
-          reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-          reviewBody: "We play a story every night at 8pm. It's our daughter's signal that bedtime is coming — and she loves it. Screen time that actually helps.",
         },
       ],
       screenshot: `${BASE}/lf-scene-orchard.png`,
@@ -359,8 +314,7 @@ export default function HomePage() {
         <HowItWorksSection />
         <WhyLalliFafaSection />
         <PricingSection />
-        <ShopSection />
-        <TestimonialsSection />
+        <FounderNoteSection />
         <FAQSection />
         <CTASection />
       </main>

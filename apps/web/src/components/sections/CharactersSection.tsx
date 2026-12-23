@@ -65,7 +65,7 @@ export function CharactersSection() {
           className="mt-2 mx-auto"
           style={{ color: "rgba(14,10,31,0.5)", fontSize: "1rem", maxWidth: 460 }}
         >
-          Two best friends on endless adventures — and they always save a spot for your child.
+          A big sister and her little brother on endless adventures — and they always save a spot for your child.
         </p>
       </div>
 
